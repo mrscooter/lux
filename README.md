@@ -81,8 +81,11 @@ lux -R -v             # Verbose: shows what was picked
 ### Rotation mode
 
 ```bash
+lux -r                # Cycle through every named preset (flags, colors, specials, classics)
 lux -r flags          # Cycle through all flag presets
 lux -r colors         # Cycle through all color presets
+lux -r specials       # Cycle through all special presets
+lux -r classics       # Cycle through all classical art era presets
 lux -r flags -i 3     # 3 second interval (default: 5)
 lux -r flags -v       # Verbose: shows current preset
 ```
@@ -95,7 +98,7 @@ lux -r flags -v       # Verbose: shows current preset
 | `--rgbhex RRGGBB` | `-rh` | Apply raw RGB hex color |
 | `--gradient LEFT RIGHT` | `-g` | Apply gradient between two colors |
 | `--random [CATEGORY]` | `-R` | Random mode (flag/color/preset/all) |
-| `--rotate CATEGORY` | `-r` | Rotate through presets (flags/colors) |
+| `--rotate [CATEGORY]` | `-r` | Rotate through presets (flags/colors/specials/classics/all, default: all) |
 | `--interval SECONDS` | `-i` | Rotation interval (default: 5) |
 | `--verbose` | `-v` | Show detailed output |
 
@@ -115,7 +118,12 @@ lux -r flags -v       # Verbose: shows current preset
 🥇 gold · 💎 sapphire · ❤️‍🔥 ruby · 🔮 amethyst · 🤍 ivory · 🍇 burgundy · 🌊 navy · 🥉 bronze
 
 ### Special
-🌈 rainbow · 💚 magic-green (aka `i-am-hacker` 🧑‍💻)
+🌈 rainbow · 💚 magic-green (aka `i-am-hacker` 🧑‍💻) · 🌆 synthwave · 🌌 aurora
+🔥 this-is-fine (aka `prod-is-down`) · 🧮 accountant · 🎄 christmas (aka `vianoce`)
+
+### Classics
+🏺 amphora · 🦅 SPQR · 🟡 byzantine · 📜 illuminated (aka `scriptorium`, `ctrl-c-ctrl-v`) · ⛪ stained-glass
+🕯️ candlelight (aka `monk-mode`) · ⚗️ alchemy · 🎨 fresco (aka `renaissance`) · 🌗 chiaroscuro (aka `baroque`) · 🎀 rococo
 
 Run `lux -l` for the full list with aliases.
 
@@ -159,7 +167,7 @@ Edit `lux_core/presets.py` and add to `_PRESET_DEFINITIONS`:
 },
 ```
 
-Categories: `PresetCategory.FLAG`, `PresetCategory.COLOR`, `PresetCategory.SPECIAL`
+Categories: `PresetCategory.FLAG`, `PresetCategory.COLOR`, `PresetCategory.SPECIAL`, `PresetCategory.CLASSICAL`
 
 ### How it works
 

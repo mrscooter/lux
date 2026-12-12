@@ -208,21 +208,32 @@ def apply_random(category: str | None = None, verbose: bool = False) -> int:
     return exit_code
 
 
-def rotate_presets(category: PresetCategory, interval: float, verbose: bool = False) -> int:
-    """Rotate through presets of a given category.
+ROTATE_CATEGORIES = {
+    "flags": PresetCategory.FLAG,
+    "colors": PresetCategory.COLOR,
+    "specials": PresetCategory.SPECIAL,
+    "classics": PresetCategory.CLASSICAL,
+}
+
+
+def rotate_presets(group: str, interval: float, verbose: bool = False) -> int:
+    """Rotate through presets of a ROTATE_CATEGORIES group, or every preset for 'all'.
 
     Runs indefinitely until interrupted with Ctrl+C.
 
     Returns:
         Exit code (0 for success, non-zero for failure).
     """
-    presets = get_presets_by_category(category)
+    if group == "all":
+        presets = get_preset_definitions()
+    else:
+        presets = get_presets_by_category(ROTATE_CATEGORIES[group])
     if not presets:
-        print(f"Error: No presets found for category '{category.value}'")
+        print(f"Error: No presets found for '{group}'")
         return 1
 
     if verbose:
-        print(f"Rotating {len(presets)} {category.value} presets (interval: {interval}s)")
+        print(f"Rotating {len(presets)} presets from '{group}' (interval: {interval}s)")
         print("Press Ctrl+C to stop")
 
     try:
@@ -263,8 +274,11 @@ def main() -> int:
     )
     parser.add_argument(
         "--rotate", "-r",
-        choices=["flags", "colors"],
-        help="Rotate through presets of given category",
+        nargs="?",
+        const="all",
+        choices=[*ROTATE_CATEGORIES, "all"],
+        metavar="CATEGORY",
+        help="Rotate through presets: flags/colors/specials/classics, or 'all' for every named preset (default)",
     )
     parser.add_argument(
         "--interval", "-i",
@@ -303,8 +317,7 @@ def main() -> int:
         return apply_rgb(args.rgbhex.lstrip("#"))
 
     if args.rotate:
-        category = PresetCategory.FLAG if args.rotate == "flags" else PresetCategory.COLOR
-        return rotate_presets(category, args.interval, args.verbose)
+        return rotate_presets(args.rotate, args.interval, args.verbose)
 
     if args.random:
         category = None if args.random == "all" else args.random

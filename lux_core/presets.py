@@ -7,6 +7,7 @@ class PresetCategory(Enum):
     SPECIAL = "special"
     FLAG = "flag"
     COLOR = "color"
+    CLASSICAL = "classical"
 
 
 # Core preset definitions with aliases
@@ -24,6 +25,41 @@ _PRESET_DEFINITIONS = [
         "category": PresetCategory.SPECIAL,
         "type": "regions",
         "colors": ["ff0000", "ff8000", "ffff00", "00ff00", "0000ff"],
+    },
+    {
+        "aliases": ["synthwave", "vaporwave", "outrun"],
+        "description": "80s neon, pink to cyan",
+        "category": PresetCategory.SPECIAL,
+        "type": "regions",
+        "colors": ["ff00aa", "c000ff", "6a00ff", "0080ff", "00ffff"],
+    },
+    {
+        "aliases": ["aurora", "northern-lights"],
+        "description": "green to violet polar lights",
+        "category": PresetCategory.SPECIAL,
+        "type": "regions",
+        "colors": ["00ff60", "00ffb0", "00b0ff", "5000ff", "b000ff"],
+    },
+    {
+        "aliases": ["this-is-fine", "prod-is-down", "fire"],
+        "description": "everything is on fire",
+        "category": PresetCategory.SPECIAL,
+        "type": "regions",
+        "colors": ["ff0000", "ff2800", "ff5000", "ff8000", "ffc000"],
+    },
+    {
+        "aliases": ["accountant", "numpad-only", "excel"],
+        "description": "dark keyboard, money-green rightmost zone",
+        "category": PresetCategory.SPECIAL,
+        "type": "regions",
+        "colors": ["000000", "000000", "000000", "000000", "00ff40"],
+    },
+    {
+        "aliases": ["christmas", "xmas", "vianoce"],
+        "description": "red and green candy stripes",
+        "category": PresetCategory.SPECIAL,
+        "type": "regions",
+        "colors": ["ff0000", "00ff00", "ff0000", "00ff00", "ff0000"],
     },
 
     # Flags
@@ -165,6 +201,78 @@ _PRESET_DEFINITIONS = [
         "category": PresetCategory.COLOR,
         "type": "solid",
         "color": "cd7f32",
+    },
+
+    # Classical art eras
+    {
+        "aliases": ["amphora", "black-figure", "attic"],
+        "description": "Greek black-figure pottery",
+        "category": PresetCategory.CLASSICAL,
+        "type": "regions",
+        "colors": ["ff5a10", "000000", "ff5a10", "000000", "ff5a10"],
+    },
+    {
+        "aliases": ["SPQR", "Roma", "spqr", "roma"],
+        "description": "legion crimson with a golden eagle",
+        "category": PresetCategory.CLASSICAL,
+        "type": "regions",
+        "colors": ["b00010", "b00010", "ffc000", "b00010", "b00010"],
+    },
+    {
+        "aliases": ["byzantine", "mosaic", "tyrian"],
+        "description": "gold mosaic and Tyrian purple",
+        "category": PresetCategory.CLASSICAL,
+        "type": "regions",
+        "colors": ["ffc020", "8c0064", "ffc020", "8c0064", "ffc020"],
+    },
+    {
+        "aliases": ["illuminated", "manuscript", "scriptorium", "ctrl-c-ctrl-v"],
+        "description": "lapis, gold leaf and vermilion",
+        "category": PresetCategory.CLASSICAL,
+        "type": "regions",
+        "colors": ["0a2ad6", "ffb400", "e8200c", "ffb400", "0a2ad6"],
+    },
+    {
+        "aliases": ["stained-glass", "cathedral", "rose-window"],
+        "description": "gothic cathedral window",
+        "category": PresetCategory.CLASSICAL,
+        "type": "regions",
+        "colors": ["0030e0", "d0001c", "ffa800", "00a848", "8000c0"],
+    },
+    {
+        "aliases": ["candlelight", "monk-mode", "vigil"],
+        "description": "a single candle on the desk",
+        "category": PresetCategory.CLASSICAL,
+        "type": "regions",
+        "colors": ["401400", "a03c00", "ff8a1a", "a03c00", "401400"],
+    },
+    {
+        "aliases": ["alchemy", "magnum-opus", "lead-to-gold"],
+        "description": "nigredo, albedo, citrinitas, rubedo and quintessence",
+        "category": PresetCategory.CLASSICAL,
+        "type": "regions",
+        "colors": ["200040", "ffffff", "ffd000", "e00000", "00e0ff"],
+    },
+    {
+        "aliases": ["fresco", "renaissance", "quattrocento"],
+        "description": "terracotta, ochre, plaster, azurite and verdigris",
+        "category": PresetCategory.CLASSICAL,
+        "type": "regions",
+        "colors": ["e04a20", "ffb030", "f0e0b0", "30a0e0", "20b080"],
+    },
+    {
+        "aliases": ["chiaroscuro", "baroque", "caravaggio"],
+        "description": "light from the left, fading into darkness",
+        "category": PresetCategory.CLASSICAL,
+        "type": "regions",
+        "colors": ["ffb040", "c05a10", "601800", "200400", "000000"],
+    },
+    {
+        "aliases": ["rococo", "versailles", "let-them-eat-cake"],
+        "description": "powdered pastels",
+        "category": PresetCategory.CLASSICAL,
+        "type": "regions",
+        "colors": ["ff9ac0", "ffe0b0", "a0d8ff", "b0ffd0", "ff9ac0"],
     },
 ]
 
