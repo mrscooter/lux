@@ -103,6 +103,23 @@ lux -r flags -v       # Verbose: shows current preset
 | `--interval SECONDS` | `-i` | Rotation interval (default: 5) |
 | `--verbose` | `-v` | Show detailed output |
 
+### Tab completion
+
+Preset names, categories and options complete on Tab, also after `sudo`. The names come from `lux` itself, so new presets show up without touching the scripts.
+
+zsh, in `~/.zshrc` after `compinit` (after `source $ZSH/oh-my-zsh.sh` when using oh-my-zsh):
+
+```bash
+fpath+=(/path/to/lux/completions)
+autoload -Uz _lux && compdef _lux lux
+```
+
+bash, in `~/.bashrc`:
+
+```bash
+source /path/to/lux/completions/lux.bash
+```
+
 ## Available Presets
 
 ### Flags
@@ -139,6 +156,9 @@ Run `lux -l` for the full list with aliases.
 ```
 lux
 ├── lux                    # Entry point script
+├── completions/
+│   ├── _lux               # zsh completion
+│   └── lux.bash           # bash completion
 └── lux_core/
     ├── __init__.py
     ├── cli.py             # Argument parsing and main logic

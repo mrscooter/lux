@@ -1,0 +1,22 @@
+#compdef lux
+
+# Names come from lux itself, so new presets and categories complete without editing this file.
+_lux_names() {
+  local kind=$1 label=$2 name desc
+  local -a items
+  while IFS=$'\t' read -r name desc; do
+    items+=("${name//:/\\:}${desc:+:$desc}")
+  done < <(_call_program $kind lux --completions $kind)
+  _describe -t $kind $label items
+}
+
+_arguments \
+  '(- *)'{-h,--help}'[show help]' \
+  '(-l --list)'{-l,--list}'[list all available presets]' \
+  '(-rh --rgbhex)'{-rh,--rgbhex}'[apply a raw RGB hex color]:RRGGBB: ' \
+  '(-r --rotate)'{-r,--rotate}'[rotate through presets]: : _lux_names rotate category' \
+  '(-i --interval)'{-i,--interval}'[seconds between rotations]:seconds: ' \
+  '(-v --verbose)'{-v,--verbose}'[verbose output]' \
+  '(-R --random)'{-R,--random}'[random mode]: : _lux_names random category' \
+  '(-g --gradient)'{-g,--gradient}'[gradient across zones]:left RRGGBB: :right RRGGBB: ' \
+  '1: : _lux_names presets preset'

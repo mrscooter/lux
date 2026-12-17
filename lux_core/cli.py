@@ -246,6 +246,22 @@ def rotate_presets(group: str, interval: float, verbose: bool = False) -> int:
         return 0
 
 
+ROTATE_CHOICES = [*ROTATE_CATEGORIES, "all"]
+RANDOM_CHOICES = [*RANDOM_CATEGORIES, "preset", "all"]
+
+
+def print_completions(kind: str) -> None:
+    """Print 'name<TAB>description' lines consumed by the shell scripts in completions/."""
+    if kind == "rotate":
+        print("\n".join(ROTATE_CHOICES))
+    elif kind == "random":
+        print("\n".join(RANDOM_CHOICES))
+    else:
+        for preset in get_preset_definitions():
+            for alias in preset["aliases"]:
+                print(f"{alias}\t{preset.get('description', '')}")
+
+
 def main() -> int:
     """Main entry point for the CLI."""
     parser = argparse.ArgumentParser(
@@ -272,7 +288,7 @@ def main() -> int:
         "--rotate", "-r",
         nargs="?",
         const="all",
-        choices=[*ROTATE_CATEGORIES, "all"],
+        choices=ROTATE_CHOICES,
         metavar="CATEGORY",
         help="Rotate through presets: flags/colors/specials/classics, or 'all' for every named preset (default)",
     )
@@ -292,7 +308,7 @@ def main() -> int:
         "--random", "-R",
         nargs="?",
         const="all",
-        choices=[*RANDOM_CATEGORIES, "preset", "all"],
+        choices=RANDOM_CHOICES,
         metavar="CATEGORY",
         help="Random mode: pick random flag/color/classic/preset, or 'all' for surprise (default)",
     )
@@ -303,7 +319,17 @@ def main() -> int:
         help="Apply gradient from LEFT to RIGHT hex color across zones",
     )
 
+    parser.add_argument(
+        "--completions",
+        choices=["presets", "rotate", "random"],
+        help=argparse.SUPPRESS,
+    )
+
     args = parser.parse_args()
+
+    if args.completions:
+        print_completions(args.completions)
+        return 0
 
     if args.list_presets:
         list_presets()
