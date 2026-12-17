@@ -205,6 +205,13 @@ _PRESET_DEFINITIONS = [
 
     # Classical art eras
     {
+        "aliases": ["tutankhamun", "pharaoh", "king-tut"],
+        "description": "death mask: gold, lapis, turquoise and carnelian",
+        "category": PresetCategory.CLASSICAL,
+        "type": "regions",
+        "colors": ["ffb000", "1030d0", "00c8b4", "e03010", "ffb000"],
+    },
+    {
         "aliases": ["amphora", "black-figure", "attic"],
         "description": "Greek black-figure pottery",
         "category": PresetCategory.CLASSICAL,
@@ -224,6 +231,33 @@ _PRESET_DEFINITIONS = [
         "category": PresetCategory.CLASSICAL,
         "type": "regions",
         "colors": ["ffc020", "8c0064", "ffc020", "8c0064", "ffc020"],
+    },
+    {
+        "aliases": ["charlemagne", "carolus-magnus", "karol-velky", "godescalc"],
+        "description": "Godescalc Evangelistary: gold and silver ink on purple parchment",
+        "category": PresetCategory.CLASSICAL,
+        "type": "regions",
+        "colors": ["6000a0", "ffb400", "6000a0", "d0e0ff", "6000a0"],
+    },
+    {
+        "aliases": [
+            "regnum-sclavorum", "great-moravia", "velka-morava",
+            "old-slavs", "old-slovaks", "stari-slovaci", "svatopluk",
+        ],
+        "description": "Great Moravian gombiky: gilded copper, gold and silver",
+        "category": PresetCategory.CLASSICAL,
+        "type": "regions",
+        "colors": ["ff5a00", "ffb000", "d0e0ff", "ffb000", "ff5a00"],
+    },
+    {
+        "aliases": [
+            "cyril-methodius", "cyril-a-metod", "solunski-bratia",
+            "greek-catholic", "eastern-catholic", "greckokatolici", "ikonostas",
+        ],
+        "description": "iconostasis: Theotokos in blue and purple, gilded Royal Doors, Christ in red and blue",
+        "category": PresetCategory.CLASSICAL,
+        "type": "regions",
+        "colors": ["1030c0", "780050", "ffb400", "c81414", "1030c0"],
     },
     {
         "aliases": ["illuminated", "manuscript", "scriptorium", "ctrl-c-ctrl-v"],
@@ -254,6 +288,23 @@ _PRESET_DEFINITIONS = [
         "colors": ["200040", "ffffff", "ffd000", "e00000", "00e0ff"],
     },
     {
+        "aliases": ["rublev", "trinity", "troitsa"],
+        "description": "Rublev's Trinity: three angels on a gold ground",
+        "category": PresetCategory.CLASSICAL,
+        "type": "regions",
+        "colors": ["ffb030", "d878b0", "2058e0", "38b060", "ffb030"],
+    },
+    {
+        "aliases": [
+            "joan-of-arc", "Johanka", "johanka", "johanka-z-arku", "jana-z-arku",
+            "jeanne-d-arc", "la-pucelle", "maid-of-orleans",
+        ],
+        "description": "her arms: silver sword between two gold lilies on azure",
+        "category": PresetCategory.CLASSICAL,
+        "type": "regions",
+        "colors": ["0030c0", "ffc000", "e8eeff", "ffc000", "0030c0"],
+    },
+    {
         "aliases": ["fresco", "renaissance", "quattrocento"],
         "description": "terracotta, ochre, plaster, azurite and verdigris",
         "category": PresetCategory.CLASSICAL,
@@ -266,6 +317,20 @@ _PRESET_DEFINITIONS = [
         "category": PresetCategory.CLASSICAL,
         "type": "regions",
         "colors": ["ffb040", "c05a10", "601800", "200400", "000000"],
+    },
+    {
+        "aliases": ["isfahan", "shah-abbas", "safavid"],
+        "description": "Shah Mosque tiles: turquoise, cobalt and saffron",
+        "category": PresetCategory.CLASSICAL,
+        "type": "regions",
+        "colors": ["00c8c0", "0030c8", "ffc400", "0030c8", "00c8c0"],
+    },
+    {
+        "aliases": ["vermeer", "girl-with-a-pearl-earring", "pearl-earring", "delft"],
+        "description": "Girl with a Pearl Earring: ultramarine, yellow and a pearl in the dark",
+        "category": PresetCategory.CLASSICAL,
+        "type": "regions",
+        "colors": ["000000", "1848e0", "ffd23c", "f4f0e0", "000000"],
     },
     {
         "aliases": ["rococo", "versailles", "let-them-eat-cake"],

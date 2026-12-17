@@ -74,8 +74,9 @@ lux -g ff0000 0000ff -v     # Verbose: shows each zone color
 lux -R                # 🎰 Full surprise: random preset, color, zones, or gradient
 lux -R flag           # 🏳️ Random flag preset
 lux -R color          # 🎨 Random color preset
+lux -R classic        # 🏛️ Random classical art era preset
 lux -R preset         # Random preset from all categories
-lux -R -v             # Verbose: shows what was picked
+lux -R -v             # Verbose: also shows random colors, zones and gradients
 ```
 
 ### Rotation mode
@@ -97,7 +98,7 @@ lux -r flags -v       # Verbose: shows current preset
 | `--list` | `-l` | List all available presets |
 | `--rgbhex RRGGBB` | `-rh` | Apply raw RGB hex color |
 | `--gradient LEFT RIGHT` | `-g` | Apply gradient between two colors |
-| `--random [CATEGORY]` | `-R` | Random mode (flag/color/preset/all) |
+| `--random [CATEGORY]` | `-R` | Random mode (flag/color/classic/preset/all) |
 | `--rotate [CATEGORY]` | `-r` | Rotate through presets (flags/colors/specials/classics/all, default: all) |
 | `--interval SECONDS` | `-i` | Rotation interval (default: 5) |
 | `--verbose` | `-v` | Show detailed output |
@@ -122,8 +123,10 @@ lux -r flags -v       # Verbose: shows current preset
 🔥 this-is-fine (aka `prod-is-down`) · 🧮 accountant · 🎄 christmas (aka `vianoce`)
 
 ### Classics
-🏺 amphora · 🦅 SPQR · 🟡 byzantine · 📜 illuminated (aka `scriptorium`, `ctrl-c-ctrl-v`) · ⛪ stained-glass
-🕯️ candlelight (aka `monk-mode`) · ⚗️ alchemy · 🎨 fresco (aka `renaissance`) · 🌗 chiaroscuro (aka `baroque`) · 🎀 rococo
+𓂀 tutankhamun · 🏺 amphora · 🦅 SPQR · 🟡 byzantine · 📖 charlemagne (aka `godescalc`) · 👑 regnum-sclavorum (aka `great-moravia`, `old-slavs`)
+☦️ cyril-methodius (aka `greek-catholic`, `ikonostas`) · 📜 illuminated (aka `scriptorium`, `ctrl-c-ctrl-v`) · ⛪ stained-glass
+🕯️ candlelight (aka `monk-mode`) · ⚗️ alchemy · 🕊️ rublev (aka `trinity`) · ⚜️ joan-of-arc (aka `johanka`, `jeanne-d-arc`)
+🎨 fresco (aka `renaissance`) · 🌗 chiaroscuro (aka `baroque`) · 🕌 isfahan · 🦪 vermeer (aka `girl-with-a-pearl-earring`) · 🎀 rococo
 
 Run `lux -l` for the full list with aliases.
 

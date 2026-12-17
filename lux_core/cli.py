@@ -138,35 +138,32 @@ def apply_gradient(left: str, right: str, verbose: bool = False) -> int:
     return exit_code
 
 
+RANDOM_CATEGORIES = {
+    "flag": PresetCategory.FLAG,
+    "color": PresetCategory.COLOR,
+    "classic": PresetCategory.CLASSICAL,
+}
+
+
 def apply_random(category: str | None = None, verbose: bool = False) -> int:
     """Apply a random preset or effect.
 
     Args:
-        category: Optional category to pick from ('flag', 'color', 'preset', or None for full random)
+        category: A RANDOM_CATEGORIES key, 'preset' for any named preset, or None for full random
         verbose: Whether to print what's being applied
 
     Returns:
         Exit code (0 for success, non-zero for failure).
     """
-    if category == "flag":
-        presets = get_presets_by_category(PresetCategory.FLAG)
-        chosen = random.choice(presets)
-        if verbose:
-            print(f"Random flag: {chosen['aliases'][0]}")
-        return apply_preset_data(chosen)
-
-    if category == "color":
-        presets = get_presets_by_category(PresetCategory.COLOR)
-        chosen = random.choice(presets)
-        if verbose:
-            print(f"Random color: {chosen['aliases'][0]}")
+    if category in RANDOM_CATEGORIES:
+        chosen = random.choice(get_presets_by_category(RANDOM_CATEGORIES[category]))
+        print(f"Random {category}: {chosen['aliases'][0]}")
         return apply_preset_data(chosen)
 
     if category == "preset":
         presets = get_preset_definitions()
         chosen = random.choice(presets)
-        if verbose:
-            print(f"Random preset: {chosen['aliases'][0]}")
+        print(f"Random preset: {chosen['aliases'][0]}")
         return apply_preset_data(chosen)
 
     # Full random mode - pick something creative
@@ -175,8 +172,7 @@ def apply_random(category: str | None = None, verbose: bool = False) -> int:
     if mode == "preset":
         presets = get_preset_definitions()
         chosen = random.choice(presets)
-        if verbose:
-            print(f"Random preset: {chosen['aliases'][0]}")
+        print(f"Random preset: {chosen['aliases'][0]}")
         return apply_preset_data(chosen)
 
     if mode == "random_rgb":
@@ -296,9 +292,9 @@ def main() -> int:
         "--random", "-R",
         nargs="?",
         const="all",
-        choices=["flag", "color", "preset", "all"],
+        choices=[*RANDOM_CATEGORIES, "preset", "all"],
         metavar="CATEGORY",
-        help="Random mode: pick random flag/color/preset, or 'all' for surprise (default)",
+        help="Random mode: pick random flag/color/classic/preset, or 'all' for surprise (default)",
     )
     parser.add_argument(
         "--gradient", "-g",
