@@ -140,10 +140,11 @@ source /path/to/lux/completions/lux.bash
 🔥 this-is-fine (aka `prod-is-down`) · 🧮 accountant · 🎄 christmas (aka `vianoce`)
 
 ### Classics
-𓂀 tutankhamun · 🏺 amphora · 🦅 SPQR · 🟡 byzantine · 📖 charlemagne (aka `godescalc`) · 👑 regnum-sclavorum (aka `great-moravia`, `old-slavs`)
+𓂀 tutankhamun · 🏺 amphora · 🦅 SPQR · 🤍 veronika (aka `vera-icon`) · 🌿 perpetua · 🟡 byzantine · 📖 charlemagne (aka `godescalc`) · 👑 regnum-sclavorum (aka `great-moravia`, `old-slavs`)
 ☦️ cyril-methodius (aka `greek-catholic`, `ikonostas`) · 📜 illuminated (aka `scriptorium`, `ctrl-c-ctrl-v`) · ⛪ stained-glass
 🕯️ candlelight (aka `monk-mode`) · ⚗️ alchemy · 🕊️ rublev (aka `trinity`) · ⚜️ joan-of-arc (aka `johanka`, `jeanne-d-arc`)
-🎨 fresco (aka `renaissance`) · 🌗 chiaroscuro (aka `baroque`) · 🕌 isfahan · 🦪 vermeer (aka `girl-with-a-pearl-earring`) · 🎀 rococo
+🎨 fresco (aka `renaissance`) · 🐚 botticelli (aka `birth-of-venus`) · 🌗 chiaroscuro (aka `baroque`) · 🦪 vermeer (aka `girl-with-a-pearl-earring`)
+🪽 sobieski (aka `winged-hussars`) · ⛪ slepciansky (aka `saviour-of-vienna`) · 🎻 vivaldi (aka `four-seasons`) · 🎀 rococo
 
 Run `lux -l` for the full list with aliases.
 
