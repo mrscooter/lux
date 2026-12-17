@@ -8,6 +8,7 @@ class PresetCategory(Enum):
     FLAG = "flag"
     COLOR = "color"
     CLASSICAL = "classical"
+    WIFE = "wife"
 
 
 # Core preset definitions with aliases
@@ -373,6 +374,57 @@ _PRESET_DEFINITIONS = [
         "category": PresetCategory.CLASSICAL,
         "type": "regions",
         "colors": ["ff9ac0", "ffe0b0", "a0d8ff", "b0ffd0", "ff9ac0"],
+    },
+
+    # Wife's picks
+    {
+        "aliases": ["klein-blue", "blue-monochrome", "yves-klein", "ikb"],
+        "description": "International Klein Blue, after Yves Klein's blue monochromes",
+        "category": PresetCategory.WIFE,
+        "type": "solid",
+        "color": "002fa7",
+    },
+    {
+        "aliases": ["stranger-things", "upside-down", "hawkins"],
+        "description": "red neon title glowing in the dark",
+        "category": PresetCategory.WIFE,
+        "type": "regions",
+        "colors": ["000000", "a00000", "ff0000", "a00000", "000000"],
+    },
+    {
+        "aliases": ["gilmore-girls", "stars-hollow", "lukes-diner"],
+        "description": "Stars Hollow autumn: pumpkin, butter yellow, cream, sage and fall-leaf red",
+        "category": PresetCategory.WIFE,
+        "type": "regions",
+        "colors": ["ff6a00", "ffd040", "fff0d0", "8cc070", "c02818"],
+    },
+    {
+        "aliases": ["harry-potter", "hogwarts", "rokfort", "lumos"],
+        "description": "the four Hogwarts houses around a Lumos light",
+        "category": PresetCategory.WIFE,
+        "type": "regions",
+        "colors": ["c00018", "ffc000", "ffffff", "0030c0", "00a030"],
+    },
+    {
+        "aliases": ["love-actually", "laska-nebeska", "to-me-you-are-perfect"],
+        "description": "Christmas red melting into pink and snow white",
+        "category": PresetCategory.WIFE,
+        "type": "regions",
+        "colors": ["ff0030", "ff7090", "ffffff", "ff7090", "ff0030"],
+    },
+    {
+        "aliases": ["lord-of-the-rings", "lotr", "pan-prstenov", "one-ring"],
+        "description": "from the Shire through Rivendell to Mount Doom, the Ring in the middle",
+        "category": PresetCategory.WIFE,
+        "type": "regions",
+        "colors": ["30b040", "a0d8ff", "ffb000", "ff4000", "a00000"],
+    },
+    {
+        "aliases": ["kaufland"],
+        "description": "the red and white of the Kaufland logo",
+        "category": PresetCategory.WIFE,
+        "type": "regions",
+        "colors": ["e10915", "ffffff", "e10915", "ffffff", "e10915"],
     },
 ]
 

@@ -75,6 +75,7 @@ lux -R                # 🎰 Full surprise: random preset, color, zones, or grad
 lux -R flag           # 🏳️ Random flag preset
 lux -R color          # 🎨 Random color preset
 lux -R classic        # 🏛️ Random classical art era preset
+lux -R wife           # 💙 Random pick from the wife's presets
 lux -R preset         # Random preset from all categories
 lux -R -v             # Verbose: also shows random colors, zones and gradients
 ```
@@ -82,11 +83,12 @@ lux -R -v             # Verbose: also shows random colors, zones and gradients
 ### Rotation mode
 
 ```bash
-lux -r                # Cycle through every named preset (flags, colors, specials, classics)
+lux -r                # Cycle through every named preset (flags, colors, specials, classics, wife)
 lux -r flags          # Cycle through all flag presets
 lux -r colors         # Cycle through all color presets
 lux -r specials       # Cycle through all special presets
 lux -r classics       # Cycle through all classical art era presets
+lux -r wife           # Cycle through the wife's presets
 lux -r flags -i 3     # 3 second interval (default: 5)
 lux -r flags -v       # Verbose: shows current preset
 ```
@@ -98,8 +100,8 @@ lux -r flags -v       # Verbose: shows current preset
 | `--list` | `-l` | List all available presets |
 | `--rgbhex RRGGBB` | `-rh` | Apply raw RGB hex color |
 | `--gradient LEFT RIGHT` | `-g` | Apply gradient between two colors |
-| `--random [CATEGORY]` | `-R` | Random mode (flag/color/classic/preset/all) |
-| `--rotate [CATEGORY]` | `-r` | Rotate through presets (flags/colors/specials/classics/all, default: all) |
+| `--random [CATEGORY]` | `-R` | Random mode (flag/color/classic/wife/preset/all) |
+| `--rotate [CATEGORY]` | `-r` | Rotate through presets (flags/colors/specials/classics/wife/all, default: all) |
 | `--interval SECONDS` | `-i` | Rotation interval (default: 5) |
 | `--verbose` | `-v` | Show detailed output |
 
@@ -146,6 +148,10 @@ source /path/to/lux/completions/lux.bash
 🎨 fresco (aka `renaissance`) · 🐚 botticelli (aka `birth-of-venus`) · 🌗 chiaroscuro (aka `baroque`) · 🦪 vermeer (aka `girl-with-a-pearl-earring`)
 🪽 sobieski (aka `winged-hussars`) · ⛪ slepciansky (aka `saviour-of-vienna`) · 🎻 vivaldi (aka `four-seasons`) · 🎀 rococo
 
+### Wife's picks
+💙 klein-blue (aka `blue-monochrome`) · 🔴 stranger-things (aka `upside-down`) · 🍂 gilmore-girls (aka `stars-hollow`)
+⚡ harry-potter (aka `hogwarts`) · ❤️ love-actually (aka `laska-nebeska`) · 💍 lord-of-the-rings (aka `lotr`) · 🛒 kaufland
+
 Run `lux -l` for the full list with aliases.
 
 ---
@@ -191,7 +197,7 @@ Edit `lux_core/presets.py` and add to `_PRESET_DEFINITIONS`:
 },
 ```
 
-Categories: `PresetCategory.FLAG`, `PresetCategory.COLOR`, `PresetCategory.SPECIAL`, `PresetCategory.CLASSICAL`
+Categories: `PresetCategory.FLAG`, `PresetCategory.COLOR`, `PresetCategory.SPECIAL`, `PresetCategory.CLASSICAL`, `PresetCategory.WIFE`
 
 ### How it works
 

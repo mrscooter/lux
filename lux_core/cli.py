@@ -142,6 +142,7 @@ RANDOM_CATEGORIES = {
     "flag": PresetCategory.FLAG,
     "color": PresetCategory.COLOR,
     "classic": PresetCategory.CLASSICAL,
+    "wife": PresetCategory.WIFE,
 }
 
 
@@ -209,6 +210,7 @@ ROTATE_CATEGORIES = {
     "colors": PresetCategory.COLOR,
     "specials": PresetCategory.SPECIAL,
     "classics": PresetCategory.CLASSICAL,
+    "wife": PresetCategory.WIFE,
 }
 
 
@@ -290,7 +292,7 @@ def main() -> int:
         const="all",
         choices=ROTATE_CHOICES,
         metavar="CATEGORY",
-        help="Rotate through presets: flags/colors/specials/classics, or 'all' for every named preset (default)",
+        help="Rotate through presets: flags/colors/specials/classics/wife, or 'all' for every named preset (default)",
     )
     parser.add_argument(
         "--interval", "-i",
@@ -310,7 +312,7 @@ def main() -> int:
         const="all",
         choices=RANDOM_CHOICES,
         metavar="CATEGORY",
-        help="Random mode: pick random flag/color/classic/preset, or 'all' for surprise (default)",
+        help="Random mode: pick random flag/color/classic/wife/preset, or 'all' for surprise (default)",
     )
     parser.add_argument(
         "--gradient", "-g",
